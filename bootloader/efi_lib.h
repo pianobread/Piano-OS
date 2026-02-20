@@ -1,0 +1,116 @@
+// ============== defines  ====================
+#define EFIAPI // no clue what it is yet  but it is fine to delete it is even macroed out
+#define IN     // not real code just readability 
+#define OUT    // not real code just readability
+
+// gop
+
+#define EFI_GRAPHICS_OUTPUT_PROTOCOL_GUID \
+ {0x9042a9de,0x23dc,0x4a38,\
+  {0x96,0xfb,0x7a,0xde,0xd0,0x80,0x51,0x6a}}
+
+// acpi
+
+#define EFI_ACPI_TABLE_GUID \
+{0x8868e871,0xe4f1,0x11d3,\
+{0xbc,0x22,0x00,0x80,0xc7,0x3c,0x88,0x81}}
+
+#define EFI_ACPI_20_TABLE_GUID EFI_ACPI_TABLE_GUID
+
+#define ACPI_TABLE_GUID \
+{0xeb9d2d30,0x2d88,0x11d3,\
+{0x9a,0x16,0x00,0x90,0x27,0x3f,0xc1,0x4d}}
+
+#define ACPI_10_TABLE_GUID ACPI_TABLE_GUID*
+
+// memory
+
+#define EFI_MEMORY_ATTRIBUTES_TABLE_GUID \
+  {0xdcfa911d, 0x26eb, 0x469f, \
+    {0xa2, 0x20, 0x38, 0xb7, 0xdc, 0x46, 0x12, 0x20}}
+
+// ============== type def =====================
+typedef unsigned long long  UINTN;    // 8 bytes
+typedef unsigned long       UINT32;   // 4 bytes
+typedef unsigned short      UINT16;   // 2 bytes
+typedef char                UINT8;    // 1 byte
+typedef UINT16              CHAR16;   // 2 bytes
+
+typedef UINTN               EFI_STATUS;             // an 8 bytes value
+typedef UINTN               EFI_PHYSICAL_ADDRESS;   // memory address type that is 8 bytes
+typedef UINTN               EFI_HANDLE;
+
+
+// ----------structs------------
+
+
+// graphics output protocol (GOP)
+typedef struct EFI_GRAPHICS_OUTPUT_PROTCOL EFI_GRAPHICS_OUTPUT_PROTOCOL;
+
+typedef struct {
+  UINT32                                    MaxMode;
+  UINT32                                    Mode;
+  EFI_GRAPHICS_OUTPUT_MODE_INFORMATION      *Info;
+  UINTN                                     SizeOfInfo;
+  EFI_PHYSICAL_ADDRESS                      FrameBufferBase;
+  UINTN                                     FrameBufferSize;
+} EFI_GRAPHICS_OUTPUT_PROTOCOL_MODE;
+
+typedef enum {
+  PixelRedGreenBlueReserved8BitPerColor,
+  PixelBlueGreenRedReserved8BitPerColor,
+  PixelBitMask,
+  PixelBltOnly,
+  PixelFormatMax
+} EFI_GRAPHICS_PIXEL_FORMAT;
+
+ typedef struct {
+  UINT32              RedMask;
+  UINT32              GreenMask;
+  UINT32              BlueMask;
+  UINT32              ReservedMask;
+ } EFI_PIXEL_BITMASK;
+
+typedef struct {
+ UINT32                    Version;
+ UINT32                    HorizontalResolution;
+ UINT32                    VerticalResolution;
+ EFI_GRAPHICS_PIXEL_FORMAT PixelFormat;
+ EFI_PIXEL_BITMASK         PixelInformation;
+ UINT32                    PixelsPerScanLine;
+} EFI_GRAPHICS_OUTPUT_MODE_INFORMATION;
+
+typedef EFI_STATUS(EFIAPI *EFI_GRAPHICS_OUTPUT_PROTOCOL_QUERY_MODE) (
+  IN EFI_GRAPHICS_OUTPUT_PROTOCOL              *This,
+  IN UINT32                                    ModeNumber,
+  OUT UINTN                                    *SizeOfInfo,
+  OUT EFI_GRAPHICS_OUTPUT_MODE_INFORMATION     **Info
+ );
+
+ typedef EFI_STATUS(EFIAPI *EFI_GRAPHICS_OUTPUT_PROTOCOL_SET_MODE) (
+  IN EFI_GRAPHICS_OUTPUT_PROTOCOL                *This,
+  IN UINT32                                      ModeNumber
+ );
+
+typedef void* EFI_GRAPHICS_OUTPUT_PROTOCOL_BLT; //shortcut just don't derefrence it since it is just a void*
+
+typedef struct EFI_GRAPHICS_OUTPUT_PROTCOL {
+  EFI_GRAPHICS_OUTPUT_PROTOCOL_QUERY_MODE     QueryMode;
+  EFI_GRAPHICS_OUTPUT_PROTOCOL_SET_MODE       SetMode;
+  EFI_GRAPHICS_OUTPUT_PROTOCOL_BLT            Blt; //defined right above as void pointer(void*)
+  EFI_GRAPHICS_OUTPUT_PROTOCOL_MODE           *Mode;
+} EFI_GRAPHICS_OUTPUT_PROTOCOL;
+
+// SYSTEM TABLE
+typedef void* EFI_RUNTIME_SERVICES; // just for now it is void pointer so rember to come back and update this
+typedef struct {
+  UINTN                            OMITED_1[5];
+  EFI_HANDLE                       ConsoleInHandle;
+  EFI_SIMPLE_TEXT_INPUT_PROTOCOL   *ConIn;
+  EFI_HANDLE                       ConsoleOutHandle;
+  EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL  *ConOut;
+  UINTN                            OMITED_2[2];
+  EFI_RUNTIME_SERVICES             *RuntimeServices;
+  EFI_BOOT_SERVICES                *BootServices;
+  UINTN                             OMITED_3[3];
+} EFI_SYSTEM_TABLE;
