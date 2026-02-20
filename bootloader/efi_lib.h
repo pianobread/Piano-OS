@@ -1,10 +1,16 @@
 /* !!!!!!!!!!!!! to do !!!!!!!!!!!!!!!
 1- properrly define the required parts 
 2- make sure i deleted the void pointers that are in important parts
+3- check whether ACPI_TABLE_GUID is supposed to be a pointer or not (defines section)
+4- split this file into smaller parts like gop.h console.h etc
 
+-  (minor)   things done in this version:
+1- fixed a typo int the GOP protocol where protocol was protcol
 
-
+2- clariyied that UINT8 is an unsigned char instead of it possibly being interpreted as a signed one somehow 
+i have no clue how c could do that but an extra word won't hurt 
 */
+
 // ============== defines  ====================
 #define EFIAPI // no clue what it is yet  but it is fine to delete it is even macroed out
 #define IN     // not real code just readability 
@@ -28,7 +34,7 @@
 {0xeb9d2d30,0x2d88,0x11d3,\
 {0x9a,0x16,0x00,0x90,0x27,0x3f,0xc1,0x4d}}
 
-#define ACPI_10_TABLE_GUID ACPI_TABLE_GUID*
+#define ACPI_10_TABLE_GUID ACPI_TABLE_GUID //check whether this is supposed to be a pointer or not
 
 // memory
 
@@ -41,7 +47,7 @@ typedef unsigned long long  UINTN;    // 8 bytes
 typedef unsigned long       UINT32;   // 4 bytes
 typedef unsigned short      UINT16;   // 2 bytes
 typedef UINT16              CHAR16;   // a 2 byte character (utf-16 i think)
-typedef char                UINT8;    // 1 byte
+typedef unsigned char       UINT8;    // 1 byte
 typedef UINT8               BOOLEAN;
 
 
@@ -103,7 +109,7 @@ typedef EFI_STATUS(EFIAPI *EFI_GRAPHICS_OUTPUT_PROTOCOL_QUERY_MODE) (
 
 typedef void* EFI_GRAPHICS_OUTPUT_PROTOCOL_BLT; //shortcut just don't derefrence it since it is just a void*
 
-typedef struct EFI_GRAPHICS_OUTPUT_PROTCOL {
+typedef struct EFI_GRAPHICS_OUTPUT_PROTOCOL {
   EFI_GRAPHICS_OUTPUT_PROTOCOL_QUERY_MODE     QueryMode;
   EFI_GRAPHICS_OUTPUT_PROTOCOL_SET_MODE       SetMode;
   EFI_GRAPHICS_OUTPUT_PROTOCOL_BLT            Blt; //defined right above as void pointer(void*)
