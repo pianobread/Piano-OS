@@ -1,6 +1,8 @@
 # include "efi_defs_lib.h"
 
 // ======== INPUT =========
+typedef struct EFI_SIMPLE_TEXT_INPUT_PROTOCOL EFI_SIMPLE_TEXT_INPUT_PROTOCOL;
+
 typedef struct {
  UINT16                             ScanCode;
  CHAR16                             UnicodeChar;
@@ -28,6 +30,7 @@ typedef struct EFI_SIMPLE_TEXT_INPUT_PROTOCOL {
 
 
 // ======== OUTPUT =========
+typedef struct EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL;
 
 typedef
 EFI_STATUS
@@ -43,7 +46,7 @@ EFI_STATUS
  IN CHAR16                             *String
 );
 
-typedef struct _EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL {
+typedef struct EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL {
  EFI_TEXT_RESET                           Reset;
  EFI_TEXT_STRING                          OutputString;
  /*

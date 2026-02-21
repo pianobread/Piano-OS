@@ -1,15 +1,22 @@
-CC = x86_64-w64-mingw32-gcc
-CFLAGS = -fshort-wchar -mno-red-zone -ffreestanding -fno-stack-protector -Wall -Wextra
-LDFLAGS = -nostdlib -Wl,--entry=main -Wl,--subsystem=efi_application
+.RECIPEPREFIX = >
 
-Cfiles = bootloader efi_main_lib
+CC = x86_64-w64-mingw32-gcc
+CFLAGS = -fshort-wchar -mno-red-zone -ffreestanding -fno-stack-protector -Wall -Wextra -Iefi_lib
+LDFLAGS = -nostdlib -nodefaultlibs -nostartfiles -Wl,--entry=uefi_main -Wl,--subsystem,10 
+
+CFILES = bootloader efi_lib/efi_main_lib
+OBJ = $(CFILES:%=%.o)
 
 all: bootloader.efi
-	CC $(CFLAGS) $(Cfiles).o $(LDFLAGS) -o bootloader.efi  
 
-bootloader.efi: $(Cfiles).o
-	CC $(CFLAGS) $(Cfiles).c $(LDFLAGS) -o $(Cfiles).o
+bootloader.efi: $(OBJ)
+> $(CC) $(OBJ) $(LDFLAGS) -o $@
 
+%.o: %.c
+> $(CC) $(CFLAGS) -c $< -o $@
 
+clean:
+> rm -f $(OBJ) bootloader.efi
 
-# hopefull it might work this time around?
+# it infact didn't work last time so i decided i am just asking 
+# someone else instead of writing it myself

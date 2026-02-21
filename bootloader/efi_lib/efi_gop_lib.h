@@ -8,16 +8,7 @@
   {0x96,0xfb,0x7a,0xde,0xd0,0x80,0x51,0x6a}}
 
 // =========== STRUCTs ===========
-typedef struct EFI_GRAPHICS_OUTPUT_PROTCOL EFI_GRAPHICS_OUTPUT_PROTOCOL;
-
-typedef struct {
-  UINT32                                    MaxMode;
-  UINT32                                    Mode;
-  EFI_GRAPHICS_OUTPUT_MODE_INFORMATION      *Info;
-  UINTN                                     SizeOfInfo;
-  EFI_PHYSICAL_ADDRESS                      FrameBufferBase;
-  UINTN                                     FrameBufferSize;
-} EFI_GRAPHICS_OUTPUT_PROTOCOL_MODE;
+typedef struct EFI_GRAPHICS_OUTPUT_PROTOCOL EFI_GRAPHICS_OUTPUT_PROTOCOL;
 
 typedef enum {
   PixelRedGreenBlueReserved8BitPerColor,
@@ -27,12 +18,12 @@ typedef enum {
   PixelFormatMax
 } EFI_GRAPHICS_PIXEL_FORMAT;
 
- typedef struct {
+typedef struct {
   UINT32              RedMask;
   UINT32              GreenMask;
   UINT32              BlueMask;
   UINT32              ReservedMask;
- } EFI_PIXEL_BITMASK;
+} EFI_PIXEL_BITMASK;
 
 typedef struct {
  UINT32                    Version;
@@ -48,7 +39,17 @@ typedef EFI_STATUS(EFIAPI *EFI_GRAPHICS_OUTPUT_PROTOCOL_QUERY_MODE) (
   IN UINT32                                    ModeNumber,
   OUT UINTN                                    *SizeOfInfo,
   OUT EFI_GRAPHICS_OUTPUT_MODE_INFORMATION     **Info
- );
+);
+
+typedef struct {
+  UINT32                                    MaxMode;
+  UINT32                                    Mode;
+  EFI_GRAPHICS_OUTPUT_MODE_INFORMATION      *Info;
+  UINTN                                     SizeOfInfo;
+  EFI_PHYSICAL_ADDRESS                      FrameBufferBase;
+  UINTN                                     FrameBufferSize;
+} EFI_GRAPHICS_OUTPUT_PROTOCOL_MODE;
+
 
  typedef EFI_STATUS(EFIAPI *EFI_GRAPHICS_OUTPUT_PROTOCOL_SET_MODE) (
   IN EFI_GRAPHICS_OUTPUT_PROTOCOL                *This,
