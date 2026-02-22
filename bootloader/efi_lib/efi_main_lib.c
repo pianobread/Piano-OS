@@ -18,3 +18,11 @@ CHAR16 EFIAPI read_key(){
     };
     return INPUT_KEY.UnicodeChar;
 };
+
+EFI_STATUS EFIAPI sleep(UINTN seconds){ //sleeps x seconds
+    return g_system_table_pointer->BootServices->Stall(seconds*100000);
+};
+
+EFI_STATUS EFIAPI sleep_microseconds(UINTN seconds){ //sleeps x microseconds
+    return g_system_table_pointer->BootServices->Stall(seconds*100000);
+};
