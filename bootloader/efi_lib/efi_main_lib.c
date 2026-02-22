@@ -23,6 +23,6 @@ EFI_STATUS EFIAPI sleep(UINTN seconds){ //sleeps x seconds
     return g_system_table_pointer->BootServices->Stall(seconds*100000);
 };
 
-EFI_STATUS EFIAPI sleep_microseconds(UINTN seconds){ //sleeps x microseconds
-    return g_system_table_pointer->BootServices->Stall(seconds*100000);
+EFI_STATUS EFIAPI sleep_microseconds(UINTN microseconds){ //sleeps x microseconds | note: it was wrong in the previous version
+    return g_system_table_pointer->BootServices->Stall(microseconds);
 };
