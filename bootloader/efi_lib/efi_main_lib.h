@@ -9,7 +9,7 @@
 #include "efi_defs_lib.h"
 #include "efi_guids_lib.h"
 
-EFI_SYSTEM_TABLE* system_table_pointer;
+extern EFI_SYSTEM_TABLE* system_table_pointer;
 
 // the p is an abrevaition of "pointer"
 
