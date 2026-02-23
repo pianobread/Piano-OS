@@ -64,3 +64,16 @@ typedef struct EFI_GRAPHICS_OUTPUT_PROTOCOL {
   EFI_GRAPHICS_OUTPUT_PROTOCOL_BLT            Blt; //defined right above as void pointer(void*)
   EFI_GRAPHICS_OUTPUT_PROTOCOL_MODE           *Mode;
 } EFI_GRAPHICS_OUTPUT_PROTOCOL;
+
+// ====== self defined ====
+
+/* |----64----||----64----||--32--||--32--||--32--||--pad--|
+
+it is the struct meant to hold all the info needed for drawing to screen */
+struct global_graphics_info_struct {
+  EFI_PHYSICAL_ADDRESS   framebuffer_base;
+  UINTN                   size_of_buffer;
+  UINT32                  HorizontalResolution;
+  UINT32                  VerticalResolution;
+  UINT32                  PixelsPerScanLine;
+};

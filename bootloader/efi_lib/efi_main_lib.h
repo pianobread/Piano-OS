@@ -23,6 +23,9 @@ CHAR16 EFIAPI read_key();
 EFI_STATUS EFIAPI sleep(UINTN seconds);              // sleeps the specified number of second
 EFI_STATUS EFIAPI sleep_microseconds(UINTN seconds); // sleeps the specified number of microsecond
 
+// ------ graphics -------
 
-
-// EFI_STATUS EFIAPI locate_framebuffer(CHAR16* string_p);
+EFI_STATUS EFIAPI locate_gop();
+EFI_STATUS EFIAPI get_graphics_info();
+EFI_STATUS EFIAPI set_pixel(UINTN x ,UINTN y, UINT32 color);
+UINT32     EFIAPI rgb_to_hex(UINT8 r ,UINT8 b, UINT8 g);

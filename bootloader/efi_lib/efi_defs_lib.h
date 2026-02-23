@@ -5,6 +5,7 @@
 #define IN       // not real code just readability 
 #define OUT      // not real code just readability
 #define OPTIONAL // self implied i guess
+#define nullptr ((void*)0)
 
 // ============== type def =====================
 typedef unsigned long long  UINTN;    // 8 bytes
@@ -15,8 +16,9 @@ typedef unsigned char       UINT8;    // 1 byte
 typedef UINT8               BOOLEAN;
 
 
+
 typedef UINTN               EFI_STATUS;             // an 8 bytes value
-typedef UINTN               EFI_PHYSICAL_ADDRESS;   // memory address type that is 8 bytes
+typedef UINTN*              EFI_PHYSICAL_ADDRESS;   // memory address type that is 8 bytes
 typedef UINTN               EFI_HANDLE;
 
 typedef struct {
