@@ -56,21 +56,21 @@ EFI_STATUS EFIAPI get_graphics_info(){
 }
 
 EFI_STATUS EFIAPI set_pixel(UINTN x, UINTN y, UINT32 color){
-    EFI_PHYSICAL_ADDRESS   frame_base  = global_graphics_info.framebuffer_base;
-    UINTN                  width       = global_graphics_info.HorizontalResolution;
-    UINTN                  height      = global_graphics_info.VerticalResolution;
-    UINTN                  pitch       = global_graphics_info.PixelsPerScanLine;
+    UINT32*  frame_base  = (UINT32*) global_graphics_info.framebuffer_base; //i should cast the value from the struct appearantly
+    UINTN    width       = global_graphics_info.HorizontalResolution;
+    UINTN    height      = global_graphics_info.VerticalResolution;
+    UINTN    pitch       = global_graphics_info.PixelsPerScanLine;
 
     if (x >= width || y >= height){                                                     //safety check
         return 1;                                                                       // TODO : find the proper efi status code
     };
 
-    *((UINT32*)(frame_base + (pitch * y + x) * 32)) = color;
+    frame_base[pitch * y + x] = color; //an better and easier method i found online that is part of the solution for gop's error
     return 0;
 }
 
-UINT32 EFIAPI rgb_to_hex(UINT8 r ,UINT8 b, UINT8 g){
-    return ((UINT32)(r << 24))|((UINT32)(b << 16))|((UINT32)(g << 8))| 0000; // they are in this order becuase cpu's have something called little endain where the order of bytes is reversed
+UINT32 EFIAPI rgb_to_hex(UINT8 r ,UINT8 g, UINT8 b){
+    return 0x0000 | ((UINT32)( r << 16))|((UINT32)(g << 8))| b; 
 }
 
 

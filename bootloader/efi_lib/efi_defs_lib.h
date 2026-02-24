@@ -18,7 +18,7 @@ typedef UINT8               BOOLEAN;
 
 
 typedef UINTN               EFI_STATUS;             // an 8 bytes value
-typedef UINTN*              EFI_PHYSICAL_ADDRESS;   // memory address type that is 8 bytes
+typedef UINTN              EFI_PHYSICAL_ADDRESS;   // memory address type that is 8 bytes | note : i hope it isn't supposed to be a pointer
 typedef UINTN               EFI_HANDLE;
 
 typedef struct {
