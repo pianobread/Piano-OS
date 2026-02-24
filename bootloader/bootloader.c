@@ -37,7 +37,7 @@ EFI_STATUS EFIAPI uefi_main(EFI_HANDLE handle, EFI_SYSTEM_TABLE* system_table_p)
             //sleep_microseconds(200);
         }
     }
-    print(L"gop code finished and the error didn't go away");
+    print(L"gop code finished");
     sleep(30);
     
     return 0;
