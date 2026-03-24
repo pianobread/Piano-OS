@@ -1,4 +1,6 @@
 bin/
+build/
 iso/
+*.o
 bootloader/bootloader.efi
 bootloader/BOOTX64.efi
