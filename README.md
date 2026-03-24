@@ -1,7 +1,5 @@
 # Piano-OS
 
-Small UEFI bootloader experiment written in C.
-
 ## Project layout
 
 - `bootloader/` - UEFI entrypoint and EFI helper library sources.
