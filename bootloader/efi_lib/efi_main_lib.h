@@ -1,8 +1,4 @@
-/* To do :
-1- properrly define the required parts 
-2- make sure i deleted the void pointers that are in important parts
-*/
-
+#pragma once
 #include "efi_system_table_lib.h"
 #include "efi_gop_lib.h"
 #include "efi_defs_lib.h"
