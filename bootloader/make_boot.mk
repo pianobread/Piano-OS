@@ -74,6 +74,7 @@ $(BIN_DIR):
 all    : $(BOOT_OUTPUT)
 
 clean  : 
+> @echo $(OBJECTS) $(BOOT_OUTPUT)
 > rm -f $(OBJECTS)
 > rm -f $(BOOT_OUTPUT)
 
