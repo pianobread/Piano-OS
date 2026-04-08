@@ -1,12 +1,8 @@
 #things to do in the next commit
-1- define a proper naming way instead of diffrent naming methods
+1- fix the RGB to hex since after testing i think it is likly bgr instead being actauly rgb basicaly the oppoite somehow
 
-2- seperate and group thing agian more properly
+2- define a proper naming way instead of diffrent naming methods
 
-3- turn the commented input into a real library function
+3- seperate and group thing agian more properly
 
-4- figure out how to use make and not give up on making it put the binaries and object files in their supposed place instead of this mess
-
-5- find out about the actaul uefi status codes
-
-overal it is going to be mostly clean up 
+4- find out about the actaul uefi status codes

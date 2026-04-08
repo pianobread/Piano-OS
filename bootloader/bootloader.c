@@ -38,11 +38,11 @@ EFI_STATUS EFIAPI uefi_main(EFI_HANDLE handle, EFI_SYSTEM_TABLE* system_table_p)
     //     }
     // }
 
-    for (UINTN r = 0; r < 255; r++){
-        for (UINTN g = 0; g < 255; g++){
-            for (UINTN b = 0; b < 255; b++){
+    for (UINTN r = 0; r < 255; r+= 20){
+        for (UINTN g = 0; g < 255; g+= 20){
+            for (UINTN b = 0; b < 255; b+= 20){
                 color =  rgb_to_hex(r,g,b);
-                draw_rectangle(0,0,2000,2000,color);
+                draw_rectangle(0,0,1000,1000,color);
             }
         }
     }
