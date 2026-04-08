@@ -25,11 +25,12 @@ CFLAGS = -fshort-wchar\
 
 LD = x86_64-w64-mingw32-ld
 LDFLAGS = \
-	-nostdlib\
-	-nodefaultlibs\
-	-nostartfiles\
+	--nostdlib\
 	--entry=uefi_main\
-	--subsystem,10
+	--subsystem 10
+
+# 	--nodefaultlibs							# both were in the command before when everything was in one command
+# 	--nostartfiles 
 
 
 
@@ -49,22 +50,22 @@ BOOT_OUTPUT = $(BIN_DIR)/$(BOOT_SRC:.c=.efi)
 $(BOOT_OUTPUT) : $(OBJECTS) | $(BIN_DIR)
 
 > $(LD) $(LDFLAGS) -o $@ $^                   								#  $@ = BOOT_OUTPUT    $^ = OBJECTS
-> echo "linked $@"
+> @echo "linked $@"
 
 # objects
 $(BUILD_DIR)/%.o : %.c
 
-> mkdir -p $(dir $@)
-> echo "compiling $<"
+> @mkdir -p $(dir $@)
+> @echo "compiling $<"
 > $(CC) $(CFLAGS) -c $< -o $@												#  $< = SRC_CFILES	   $@ = build/OBJECTS
 
 
 # folders
 $(BUILD_DIR):
-> mkdir -p $(BUILD_DIR)
+> @mkdir -p $(BUILD_DIR)
 
 $(BIN_DIR):
-> mkdir -p $(BIN_DIR)
+> @mkdir -p $(BIN_DIR)
 
 #___________ PHONY ____________
 
