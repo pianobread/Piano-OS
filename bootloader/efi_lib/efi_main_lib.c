@@ -69,9 +69,26 @@ EFI_STATUS EFIAPI set_pixel(UINTN x, UINTN y, UINT32 color){
     return 0;
 }
 
-UINT32 EFIAPI rgb_to_hex(UINT8 r ,UINT8 g, UINT8 b){
-    return 0x0000 | ((UINT32)( r << 16))|((UINT32)(g << 8))| b; 
+EFI_STATUS EFIAPI draw_rectangle(UINTN x ,UINTN y, UINTN rec_width, UINTN rec_length , UINT32 color){
+    UINT32*  frame_base  = (UINT32*) global_graphics_info.framebuffer_base;
+    UINTN    width       = global_graphics_info.HorizontalResolution;
+    UINTN    height      = global_graphics_info.VerticalResolution;
+    UINTN    pitch       = global_graphics_info.PixelsPerScanLine;
+
+    if (x + rec_width > width || y + rec_length > height){ 
+        return 1;                                                                       
+    };
+
+    for (UINTN i = 0; i < rec_width + x  ; i++){
+        for (UINTN j = 0; j < rec_length + y ; j++){
+            frame_base[pitch * j + i] = color;
+        };
+    };
+
+    return 0;
 }
 
 
-// TODO consider spliting up this code into multiple c files like i did with headers
+UINT32 EFIAPI rgb_to_hex(UINT8 r ,UINT8 g, UINT8 b){
+    return 0x0000 | ((UINT32)( r << 16))|((UINT32)(g << 8))| b; 
+}

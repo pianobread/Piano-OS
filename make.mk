@@ -21,8 +21,8 @@ all: bootloader
 
 
 bootloader:
-> $(MAKE) -C $(BOOT_DIR) -f $(BOOT_MAKE) all
+> @$(MAKE) -C $(BOOT_DIR) -f $(BOOT_MAKE) all
 
 clean:
-> $(MAKE) -C $(BOOT_DIR) -f $(BOOT_MAKE) clean
+> @$(MAKE) -C $(BOOT_DIR) -f $(BOOT_MAKE) clean
 

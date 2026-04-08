@@ -30,11 +30,20 @@ EFI_STATUS EFIAPI uefi_main(EFI_HANDLE handle, EFI_SYSTEM_TABLE* system_table_p)
     //sleep(30);
     locate_gop();
     get_graphics_info();
-    UINT32 color = rgb_to_hex(255,100,1);
-    for (UINTN i=0;i< 1000;i++){
-        for (UINTN j=0; j < 1000; j++){
-            set_pixel(i,j,color);
-            //sleep_microseconds(200);
+    UINT32 color = rgb_to_hex(255,255,255);
+    // for (UINTN i=0;i< 1000;i++){
+    //     for (UINTN j=0; j < 1000; j++){
+    //         set_pixel(i,j,color);
+    //         //sleep_microseconds(200);
+    //     }
+    // }
+
+    for (UINTN r = 0; r < 255; r++){
+        for (UINTN g = 0; g < 255; g++){
+            for (UINTN b = 0; b < 255; b++){
+                color =  rgb_to_hex(r,g,b);
+                draw_rectangle(0,0,2000,2000,color);
+            }
         }
     }
     print(L"gop code finished");

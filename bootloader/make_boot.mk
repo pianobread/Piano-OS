@@ -49,7 +49,7 @@ BOOT_OUTPUT = $(BIN_DIR)/$(BOOT_SRC:.c=.efi)
 # bootloader
 $(BOOT_OUTPUT) : $(OBJECTS) | $(BIN_DIR)
 
-> $(LD) $(LDFLAGS) -o $@ $^                   								#  $@ = BOOT_OUTPUT    $^ = OBJECTS
+> @$(LD) $(LDFLAGS) -o $@ $^                   								#  $@ = BOOT_OUTPUT    $^ = OBJECTS
 > @echo "linked $@"
 
 # objects
@@ -57,7 +57,7 @@ $(BUILD_DIR)/%.o : %.c
 
 > @mkdir -p $(dir $@)
 > @echo "compiling $<"
-> $(CC) $(CFLAGS) -c $< -o $@												#  $< = SRC_CFILES	   $@ = build/OBJECTS
+> @$(CC) $(CFLAGS) -c $< -o $@												#  $< = SRC_CFILES	   $@ = build/OBJECTS
 
 
 # folders
