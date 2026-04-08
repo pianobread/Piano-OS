@@ -2,3 +2,5 @@ bin/
 iso/
 bootloader/bootloader.efi
 bootloader/BOOTX64.efi
+.vscode/
+build/

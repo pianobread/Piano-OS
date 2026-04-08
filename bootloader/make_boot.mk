@@ -1,22 +1,81 @@
 .RECIPEPREFIX = >
 
+#___________ configs _____________
+
+EFI_LIB_DIR = efi_lib
+
+BUILD_DIR   = ../build/bootloader/
+
+BIN_DIR     = ../bin/
+
+BOOT_SRC    = bootloader.c
+
+#_________ compiler _________
+
 CC = x86_64-w64-mingw32-gcc
-CFLAGS = -fshort-wchar -mno-red-zone -ffreestanding -fno-stack-protector -Wall -Wextra -Iefi_lib
-LDFLAGS = -nostdlib -nodefaultlibs -nostartfiles -Wl,--entry=uefi_main -Wl,--subsystem,10 
+CFLAGS = -fshort-wchar\
+        -mno-red-zone\
+		-ffreestanding\
+		-fno-stack-protector\
+		-Wall\
+		-Wextra\
+		-I$(EFI_LIB_DIR)
 
-CFILES = bootloader efi_lib/efi_main_lib
-OBJ = $(CFILES:%=%.o)
+#___________ linker _____________
 
-all: bootloader.efi
+LD = x86_64-w64-mingw32-ld
+LDFLAGS = \
+	--nostdlib\
+	--entry=uefi_main\
+	--subsystem 10
 
-bootloader.efi: $(OBJ)
-> $(CC) $(OBJ) $(LDFLAGS) -o $@
+# 	--nodefaultlibs							# both were in the command before when everything was in one command
+# 	--nostartfiles 
 
-%.o: %.c
-> $(CC) $(CFLAGS) -c $< -o $@
 
-clean:
-> rm -f $(OBJ) bootloader.efi
 
-# it infact didn't work last time so i decided i am just asking 
-# someone else instead of writing it myself
+#____ main ____
+
+EFI_LIB_SRC = $(shell find $(EFI_LIB_DIR) -name "*.c" )
+
+SRC_CFILES  = $(EFI_LIB_SRC)  $(BOOT_SRC) 
+
+OBJECTS     = $(SRC_CFILES:%.c=$(BUILD_DIR)/%.o) 					   		# $(SRC_CFILES:.c=.o) replaces .c with .o for files in the source list
+
+BOOT_OUTPUT = $(BIN_DIR)/$(BOOT_SRC:.c=.efi)
+
+#_____________ RECEPIES ____________
+
+# bootloader
+$(BOOT_OUTPUT) : $(OBJECTS) | $(BIN_DIR)
+
+> $(LD) $(LDFLAGS) -o $@ $^                   								#  $@ = BOOT_OUTPUT    $^ = OBJECTS
+> @echo "linked $@"
+
+# objects
+$(BUILD_DIR)/%.o : %.c
+
+> @mkdir -p $(dir $@)
+> @echo "compiling $<"
+> $(CC) $(CFLAGS) -c $< -o $@												#  $< = SRC_CFILES	   $@ = build/OBJECTS
+
+
+# folders
+$(BUILD_DIR):
+> @mkdir -p $(BUILD_DIR)
+
+$(BIN_DIR):
+> @mkdir -p $(BIN_DIR)
+
+#___________ PHONY ____________
+
+.PHONY : all clean
+
+all    : $(BOOT_OUTPUT)
+
+clean  : 
+> @echo $(OBJECTS) $(BOOT_OUTPUT)
+> rm -f $(OBJECTS)
+> rm -f $(BOOT_OUTPUT)
+
+# after alot of hours of trying and reading about make i would call this a success
