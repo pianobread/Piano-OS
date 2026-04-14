@@ -1,4 +1,5 @@
-# include "efi_defs_lib.h"
+#pragma once
+#include "efi_defs_lib.h"
 
 // ======== INPUT =========
 typedef struct EFI_SIMPLE_TEXT_INPUT_PROTOCOL EFI_SIMPLE_TEXT_INPUT_PROTOCOL;

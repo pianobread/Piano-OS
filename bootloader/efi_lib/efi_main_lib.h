@@ -1,25 +1,26 @@
 #pragma once
 #include "efi_system_table_lib.h"
-#include "efi_gop_lib.h"
+#include "protocols/gop/efi_gop_lib.h"
 #include "efi_defs_lib.h"
 #include "efi_guids_lib.h"
 
-extern EFI_SYSTEM_TABLE* system_table_pointer;
+extern EFI_SYSTEM_TABLE* g_system_table_pointer;
+
 
 
 EFI_STATUS EFIAPI save_system_table_p(EFI_SYSTEM_TABLE* system_table_pointer);
 
-// -------- console ------
-// the p is an abrevaition of "pointer" and it takes a pointer and prints to console
+// -------- console ------- (efi_system_table)
+// the p is an abrevaition of "pointer"
 
 EFI_STATUS EFIAPI print(CHAR16* string_p );
 CHAR16 EFIAPI read_key();
 
-// -------- sleep ----------
+// -------- sleep ---------- (efi_system_table/efi_boot_services)
 EFI_STATUS EFIAPI sleep(UINTN seconds);              // sleeps the specified number of second
 EFI_STATUS EFIAPI sleep_microseconds(UINTN seconds); // sleeps the specified number of microsecond
 
-// ------ graphics -------
+// ------ graphics --------- (protocols/gop)
 
 EFI_STATUS EFIAPI locate_gop();
 EFI_STATUS EFIAPI get_graphics_info();

@@ -1,6 +1,5 @@
 #pragma once
-
-# include "efi_defs_lib.h"
+#include "efi_defs_lib.h"
 
 // =========== GUIDs ===========
 #define EFI_GRAPHICS_OUTPUT_PROTOCOL_GUID \
@@ -67,7 +66,7 @@ typedef struct EFI_GRAPHICS_OUTPUT_PROTOCOL {
 
 // ====== self defined ====
 
-/* |----64----||----64----||--32--||--32--||--32--||--pad--|
+/* |----64----||----64----||--32--||--32--||--32--|
 
 it is the struct meant to hold all the info needed for drawing to screen */
 struct global_graphics_info_struct {

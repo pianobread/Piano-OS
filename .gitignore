@@ -4,3 +4,4 @@ bootloader/bootloader.efi
 bootloader/BOOTX64.efi
 .vscode/
 build/
+random_tests/
