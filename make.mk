@@ -1,12 +1,8 @@
 .RECIPEPREFIX = >
 
-.PHONY : all clean bootloader
+.PHONY : all clean bootloader install
 
 #___________ configs _____________
-
-BUILD_DIR   = build/bootloader/
-
-BIN_DIR     = bin/
 
 BOOT_DIR    = bootloader
 
@@ -18,6 +14,9 @@ BOOT_MAKE    =  make_boot.mk
 
 
 all: bootloader
+
+install:
+> ./scripts/efi_setup/install_efi.sh -f ./bin/BOOTX64.efi -n "MY OS" -p "~/desktop/scripts/UEFI/install_efi.ps1"
 
 
 bootloader:

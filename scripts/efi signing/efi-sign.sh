@@ -10,12 +10,13 @@
 # Usage:
 #   sudo efi-sign <file.efi> [<file2.efi> ...]
 #   sudo efi-sign --out-dir /some/dir <file.efi>
+#   sudo efi-sign --replace <file.efi>
 #   sudo efi-sign --help
 #
 # Requirements:  sbsign  (apt install sbsigntool)
 # =============================================================================
 
-set -euo pipefail
+set -uo pipefail
 
 # ── Colour helpers ────────────────────────────────────────────────────────────
 RED='\033[0;31m'; GREEN='\033[0;32m'; YELLOW='\033[1;33m'; CYAN='\033[0;36m'; NC='\033[0m'
@@ -30,6 +31,7 @@ DB_KEY="${KEYS_DIR}/my_keys/keys/DB.key"
 DB_CRT="${KEYS_DIR}/my_keys/public_keys/crt/DB.crt"
 OUT_DIR="$(pwd)"          # default: current working directory
 BASE_NAME="BOOTX64"
+REPLACE=0               # when 1, overwrite existing output instead of versioning
 
 # ── Usage ─────────────────────────────────────────────────────────────────────
 usage() {
@@ -42,6 +44,7 @@ Options:
   --db-key FILE   Override DB private key path
   --db-crt FILE   Override DB certificate path
   --name NAME     Base output name without extension     (default: BOOTX64)
+  --replace       Overwrite existing output file instead of creating a versioned copy
   -h, --help      Show this help
 
 Output naming (collision-safe):
@@ -63,6 +66,7 @@ while [[ $# -gt 0 ]]; do
         --db-key)   DB_KEY="$2";   shift 2 ;;
         --db-crt)   DB_CRT="$2";   shift 2 ;;
         --name)     BASE_NAME="$2"; shift 2 ;;
+        --replace)  REPLACE=1;     shift ;;
         -h|--help)  usage ;;
         -*)         die "Unknown option: $1" ;;
         *)          INPUTS+=("$1"); shift ;;
@@ -84,8 +88,13 @@ mkdir -p "$OUT_DIR"
 
 # ── Helper: next collision-safe output path ───────────────────────────────────
 # Returns BOOTX64.efi, then BOOTX64(2).efi, BOOTX64(3).efi …
+# With --replace always returns the base name (BOOTX64.efi).
 next_output_path() {
     local base="$1" dir="$2"
+    if [[ $REPLACE -eq 1 ]]; then
+        echo "${dir}/${base}.efi"
+        return
+    fi
     local candidate="${dir}/${base}.efi"
     if [[ ! -e "$candidate" ]]; then
         echo "$candidate"
@@ -111,13 +120,15 @@ for INPUT in "${INPUTS[@]}"; do
     info "Signing : $(realpath "$INPUT")"
     info "Output  : $OUT_PATH"
 
-    # Sign — sbsign writes to --output; if it fails we clean up the partial file
-    if sbsign \
-            --key  "$DB_KEY" \
-            --cert "$DB_CRT" \
-            --output "$OUT_PATH" \
-            "$INPUT" 2>&1 | sed 's/^/         /'; then
+    # Run sbsign and capture its exit code directly — no pipe, no pipefail interference.
+    sbsign \
+        --key  "$DB_KEY" \
+        --cert "$DB_CRT" \
+        --output "$OUT_PATH" \
+        "$INPUT" 2>&1 | sed 's/^/         /'
+    SBSIGN_RC=${PIPESTATUS[0]}
 
+    if [[ $SBSIGN_RC -eq 0 ]]; then
         # Optional verification
         if command -v sbverify &>/dev/null; then
             if sbverify --cert "$DB_CRT" "$OUT_PATH" &>/dev/null; then
@@ -130,7 +141,7 @@ for INPUT in "${INPUTS[@]}"; do
         success "Done     : $OUT_FILE"
         (( SIGNED_COUNT++ ))
     else
-        warn "sbsign failed for $INPUT — removing partial output."
+        warn "sbsign failed for $INPUT (exit $SBSIGN_RC) — removing partial output."
         rm -f "$OUT_PATH"
         (( FAILED_COUNT++ ))
     fi

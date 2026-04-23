@@ -1,8 +1,14 @@
-#things to do in the next commit
-1- fix the RGB to hex since after testing i think it is likly bgr instead being actauly rgb basicaly the oppoite somehow
+# things to do
+- learn to use docker for the building proccess
 
-2- define a proper naming way instead of diffrent naming methods
+- use qemu
 
-3- seperate and group thing agian more properly
+- define a proper naming way instead of diffrent naming method
 
-4- find out about the actaul uefi status codes
+- actauly use the pixel format data to choose from rgb and bgr
+
+- find out about the actaul uefi status codes
+
+- learn nix at some point later
+# done
+- find out more about docker and nix

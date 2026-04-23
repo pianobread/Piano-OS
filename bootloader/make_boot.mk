@@ -44,6 +44,8 @@ OBJECTS     = $(SRC_CFILES:%.c=$(BUILD_DIR)/%.o) 					   		# $(SRC_CFILES:.c=.o)
 
 BOOT_OUTPUT = $(BIN_DIR)/$(BOOT_SRC:.c=.efi)
 
+SIGNED_BOOT = $(BIN_DIR)/BOOTX64.efi
+
 #_____________ RECEPIES ____________
 
 # bootloader
@@ -67,11 +69,17 @@ $(BUILD_DIR):
 $(BIN_DIR):
 > @mkdir -p $(BIN_DIR)
 
+# signed bootlader
+$(SIGNED_BOOT): $(BOOT_OUTPUT)
+> @echo "_____________  Signing ____________" 			#this should make that visible sction with how much warnings gcc shows
+> sudo efi-sign --replace $< --out-dir $(BIN_DIR)
+
+
 #___________ PHONY ____________
 
 .PHONY : all clean
 
-all    : $(BOOT_OUTPUT)
+all    : $(BOOT_OUTPUT)  $(SIGNED_BOOT)
 
 clean  : 
 > @echo $(OBJECTS) $(BOOT_OUTPUT)

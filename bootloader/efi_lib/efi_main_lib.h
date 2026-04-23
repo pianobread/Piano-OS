@@ -5,6 +5,7 @@
 #include "efi_guids_lib.h"
 
 extern EFI_SYSTEM_TABLE* g_system_table_pointer;
+extern struct global_graphics_info_struct global_graphics_info;
 
 
 
@@ -14,7 +15,9 @@ EFI_STATUS EFIAPI save_system_table_p(EFI_SYSTEM_TABLE* system_table_pointer);
 // the p is an abrevaition of "pointer"
 
 EFI_STATUS EFIAPI print(CHAR16* string_p );
-CHAR16 EFIAPI read_key();
+CHAR16     EFIAPI read_key();
+EFI_STATUS EFIAPI print_UINTN(UINTN value);
+EFI_STATUS EFIAPI clear_console();
 
 // -------- sleep ---------- (efi_system_table/efi_boot_services)
 EFI_STATUS EFIAPI sleep(UINTN seconds);              // sleeps the specified number of second
