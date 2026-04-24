@@ -12,13 +12,13 @@ EFI_STATUS EFIAPI uefi_main(EFI_HANDLE handle, EFI_SYSTEM_TABLE* system_table_p)
     UINT32 color = rgb_to_hex(0,0,0);
     draw_rectangle(0,0,1920,1200,color);
     
-    print(L'\r\nhorizontal resolution : ');
+    print(L"\r\nhorizontal resolution : ");
     print_UINTN(global_graphics_info.HorizontalResolution);
 
-    print(L'\r\nvertical resolution : ');
+    print(L"\r\nvertical resolution : ");
     print_UINTN(global_graphics_info.VerticalResolution);
 
-    print(L'\r\nvertical resolution : ');
+    print(L"\r\nvertical resolution : ");
     print_UINTN(global_graphics_info.PixelsPerScanLine);
 
     sleep(30);

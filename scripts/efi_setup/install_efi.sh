@@ -66,7 +66,7 @@ powershell.exe -Command "
     Start-Process powershell \`
         -Verb RunAs \`
         -Wait \`
-        -ArgumentList '-NoExit', '-EncodedCommand', '$ENCODED'
+        -ArgumentList '-EncodedCommand', '$ENCODED'
 "
 
 echo ""

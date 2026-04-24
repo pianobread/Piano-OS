@@ -50,7 +50,7 @@ EFI_STATUS EFIAPI clear_console(){
 };
 
 EFI_STATUS EFIAPI print_UINTN(UINTN value){
-    CHAR16 ASCII_buffer[21];                                     // to allocate : log10(2^bit_num-1) + null terminator (it has to be rounded up)
+    CHAR16 ASCII_buffer[21] = {0};                                     // to allocate : log10(2^bit_num-1) + null terminator (it has to be rounded up)
     // CHAR16 temp_buffer[21];
     
     for (UINT8 i = 0; i < 19 ; i++){
@@ -64,7 +64,7 @@ EFI_STATUS EFIAPI print_UINTN(UINTN value){
     // for (UINT8 i = 0; i < 19 ; i++){
     //     ASCii_buffer[i] = temp_buffer[20-i];
     // }
-    ASCII_buffer[20] = 0x00;
+    ASCII_buffer[20] = 0;
     return print(ASCII_buffer);
 };
 

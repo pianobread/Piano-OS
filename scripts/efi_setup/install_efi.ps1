@@ -1,4 +1,4 @@
-# install_efi.ps1 — Stage 2 (runs elevated in PowerShell)
+# install_efi.ps1  Stage 2 (runs elevated in PowerShell)
 # Called automatically by install_efi.sh via Start-Process -Verb RunAs.
 #
 # Finds the existing firmware entry matching -BootName, updates its path
@@ -23,7 +23,7 @@ function Write-Fail {
     exit 1
 }
 
-Write-Host "`n=== EFI Installer — Stage 2 (elevated) ===" -ForegroundColor Yellow
+Write-Host "`n=== EFI Installer Stage 2 (elevated) ===" -ForegroundColor Yellow
 Write-Host "  Source   : $BinaryPath"
 Write-Host "  EFI dest : $EfiDest"
 Write-Host "  Label    : $BootName"
@@ -56,7 +56,7 @@ if (-not $target) {
     Write-Host "    Current firmware entries:"
     $i = 0
     foreach ($e in $entries) {
-        Write-Host "      [$i] $($e.Desc)  —  $($e.Guid)"
+        Write-Host "      [$i] $($e.Desc)  ï¿½  $($e.Guid)"
         $i++
     }
     $choice = Read-Host "`n    Enter the number of the entry to edit"
@@ -123,7 +123,7 @@ Write-OK "Done"
 Write-Step "Suspending BitLocker for one reboot"
 try {
     Suspend-BitLocker -MountPoint C: -RebootCount 1 | Out-Null
-    Write-OK "BitLocker will reseal on next boot — no recovery key prompt"
+    Write-OK "BitLocker will reseal on next boot ï¿½ no recovery key prompt"
 } catch {
     Write-Host "    WARN: BitLocker suspend failed (may not be active): $_" -ForegroundColor Yellow
 }
