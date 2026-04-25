@@ -1,0 +1,21 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "build-efi",
+      "type": "shell",
+      "command": "make -f make.mk disk",
+      "group": "build"
+    },
+    {
+      "label": "run-qemu",
+      "type": "shell",
+      "command": "${workspaceFolder}/scripts/qemu/start_qemu.sh -p ${workspaceFolder}/disk"
+    },
+    {
+      "label": "build-and-run",
+      "dependsOn": ["build-efi", "run-qemu"],
+      "dependsOrder": "sequence"
+    }
+  ]
+}

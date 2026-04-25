@@ -1,0 +1,13 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run EFI in QEMU",
+      "type": "cppdbg",
+      "request": "launch",
+      "cwd":"${cwd}",
+      "program": "/bin/true", // first time i knew such a binary is in linux 
+      "preLaunchTask": "build-and-run"
+    }
+  ]
+}

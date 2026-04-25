@@ -1,0 +1,10 @@
+{
+    "makefile.makefilePath": "make.mk",
+    "makefile.launchConfigurations": [
+        {
+            "cwd": "/home/moon/Piano-OS/bin",
+            "binaryPath": "",
+            "binaryArgs": []
+        }
+    ]
+}

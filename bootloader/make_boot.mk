@@ -4,11 +4,13 @@
 
 EFI_LIB_DIR = efi_lib
 
-BUILD_DIR   = ../build/bootloader/
+BUILD_DIR   ?= ../build/bootloader/
 
-BIN_DIR     = ../bin/
+BIN_DIR     ?= ../bin/
 
-BOOT_SRC    = bootloader.c
+BOOT_SRC    ?= bootloader.c
+
+SIGN_FLAG   ?= 0
 
 #_________ compiler _________
 
@@ -79,7 +81,13 @@ $(SIGNED_BOOT): $(BOOT_OUTPUT)
 
 .PHONY : all clean
 
-all    : $(BOOT_OUTPUT)  $(SIGNED_BOOT)
+all_target = $(BOOT_OUTPUT)
+
+ifeq ($(SIGN_FLAG),1)
+all_target += $(SIGNED_BOOT)
+endif
+
+all    : $(all_target)
 
 clean  : 
 > @echo $(OBJECTS) $(BOOT_OUTPUT)
