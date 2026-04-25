@@ -28,5 +28,5 @@ EFI_STATUS EFIAPI sleep_microseconds(UINTN seconds); // sleeps the specified num
 EFI_STATUS EFIAPI locate_gop();
 EFI_STATUS EFIAPI get_graphics_info();
 EFI_STATUS EFIAPI set_pixel(UINTN x ,UINTN y, UINT32 color);
-EFI_STATUS EFIAPI draw_rectangle(UINTN x ,UINTN y, UINTN rec_width, UINTN rec_length , UINT32 color);
+EFI_STATUS EFIAPI draw_rectangle(UINTN x ,UINTN y, UINTN rec_width, UINTN rec_height , UINT32 color);
 UINT32     EFIAPI rgb_to_hex(UINT8 r ,UINT8 g, UINT8 b);

@@ -34,18 +34,18 @@ EFI_STATUS EFIAPI set_pixel(UINTN x, UINTN y, UINT32 color){
     return 0;
 }
 
-EFI_STATUS EFIAPI draw_rectangle(UINTN x ,UINTN y, UINTN rec_width, UINTN rec_length , UINT32 color){
+EFI_STATUS EFIAPI draw_rectangle(UINTN x ,UINTN y, UINTN rec_width, UINTN rec_height , UINT32 color){
     UINT32*  frame_base  = (UINT32*) global_graphics_info.framebuffer_base;
     UINTN    width       = global_graphics_info.HorizontalResolution;
     UINTN    height      = global_graphics_info.VerticalResolution;
     UINTN    pitch       = global_graphics_info.PixelsPerScanLine;
 
-    if (x + rec_width > width || y + rec_length > height){ 
+    if (x + rec_width > width || y + rec_height > height){ 
         return 1;                                                                       
     };
 
     for (UINTN i = x; i < rec_width + x  ; i++){
-        for (UINTN j = y; j < rec_length + y ; j++){
+        for (UINTN j = y; j < rec_height + y ; j++){
             frame_base[pitch * j + i] = color;
         };
     };
