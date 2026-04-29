@@ -51,18 +51,24 @@ EFI_STATUS EFIAPI clear_console(){
 
 EFI_STATUS EFIAPI print_UINTN(UINTN value){
 /*
-    takes in an 8 byte number and turns it into ascii characters
+    takes in a number (UINTN) and turns it into ascii characters in a buffer,
+    adds a null terminator then calls print with the buffer
 */
-    // to allocate : log10(2^bit_num-1) + null terminator (it has to be rounded up)
 
-    #define buffer_size 20                                            // macro so it is clear in the rest instead of a simple 20
+    //  log10(2^bit_num-1) + null terminator = 20 + 1 (it has to be rounded up)
 
-    CHAR16 tmp_conversion_buffer[buffer_size] = {0};                  // 20 digits which is the max
+    
+    enum {buffer_size = 21};                                          // from what i read this should work and be cleaner than these ugly macros
+    CHAR16 ASCII_buffer[buffer_size] = {0}; 
+
+    if (value == 0){
+        return print(L"0");
+    };
     
     // translation to ascii chars
     UINT8 total_digits = 0;
-    for(UINT8 i = 1; i < buffer_size ; i++){                          // 1-indexed not 0 indexed so math looks right
-        tmp_conversion_buffer[buffer_size-i] = value % 10 + '0';      // '0' offset in ascii is 48 
+    for(UINT8 i = 2; i < buffer_size ; i++){                          // starts at 2 so it skips past the index 20 (null terminator)
+        ASCII_buffer[buffer_size-i] = value % 10 + L'0'; 
         value  = value / 10;
         if (value == 0){
             total_digits = i;
@@ -70,16 +76,8 @@ EFI_STATUS EFIAPI print_UINTN(UINTN value){
         }
     }
 
-    // copying the buffer so it starts at 0 index
-    CHAR16 ASCII_buffer[buffer_size] = {0};                    // i was thinking of allocating total digits but it isn't worth it    
+    // the index to print starting from
     UINT8 number_start_index = buffer_size-total_digits;
-    
-    for(UINT8 i = 0; i < total_digits; i++){
-        ASCII_buffer[i] = tmp_conversion_buffer[number_start_index+i];
-    }
 
-    // printing
-    return print(ASCII_buffer);
-
-    #undef buffer_size // why aren't macros scoped though?
+    return print(ASCII_buffer+number_start_index);
 };
