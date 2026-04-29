@@ -17,3 +17,13 @@ make -f make.mk all
 ```bash
 make -f make.mk install
 ```
+
+### runing in qemu
+1- use vscode's run button
+
+2- use these commands
+```bash
+make -f make.mk disk
+
+./scripts/qemu/start_qemu.sh -p disk/
+```

@@ -21,6 +21,12 @@ EFI_STATUS EFIAPI uefi_main(EFI_HANDLE handle, EFI_SYSTEM_TABLE* system_table_p)
     print(L"\r\nvertical resolution : ");
     print_UINTN(global_graphics_info.PixelsPerScanLine);
 
+    // for(UINTN i = 0; i < 709551616; i++){
+    //     clear_console();
+    //     print_UINTN(i);
+    //     sleep(5);
+    // };
+
     sleep(30);
     
     return 0;

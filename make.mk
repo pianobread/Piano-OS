@@ -51,4 +51,4 @@ $(START_NSH):
 
 $(DISK_EFI): bootloader
 > @mkdir -p disk/efi/boot
-> @cp $(BIN_DIR)/BOOTX64.efi $(DISK_EFI)
+> @cp $(BIN_DIR)/bootloader/bootloader.efi $(DISK_EFI)

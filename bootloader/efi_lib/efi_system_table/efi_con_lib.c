@@ -50,28 +50,36 @@ EFI_STATUS EFIAPI clear_console(){
 };
 
 EFI_STATUS EFIAPI print_UINTN(UINTN value){
-    CHAR16 ASCII_buffer[21] = {0};                                     // to allocate : log10(2^bit_num-1) + null terminator (it has to be rounded up)
-    // CHAR16 temp_buffer[21];
+/*
+    takes in an 8 byte number and turns it into ascii characters
+*/
+    // to allocate : log10(2^bit_num-1) + null terminator (it has to be rounded up)
+
+    #define buffer_size 20                                            // macro so it is clear in the rest instead of a simple 20
+
+    CHAR16 tmp_conversion_buffer[buffer_size] = {0};                  // 20 digits which is the max
     
-    for (UINT8 i = 0; i < 19 ; i++){
-        ASCII_buffer[i] = value % 10 + 48;
+    // translation to ascii chars
+    UINT8 total_digits = 0;
+    for(UINT8 i = 1; i < buffer_size ; i++){                          // 1-indexed not 0 indexed so math looks right
+        tmp_conversion_buffer[buffer_size-i] = value % 10 + '0';      // '0' offset in ascii is 48 
         value  = value / 10;
         if (value == 0){
+            total_digits = i;
             break;
         }
     }
 
-    // for (UINT8 i = 0; i < 19 ; i++){
-    //     ASCii_buffer[i] = temp_buffer[20-i];
-    // }
-    ASCII_buffer[20] = 0;
+    // copying the buffer so it starts at 0 index
+    CHAR16 ASCII_buffer[buffer_size] = {0};                    // i was thinking of allocating total digits but it isn't worth it    
+    UINT8 number_start_index = buffer_size-total_digits;
+    
+    for(UINT8 i = 0; i < total_digits; i++){
+        ASCII_buffer[i] = tmp_conversion_buffer[number_start_index+i];
+    }
+
+    // printing
     return print(ASCII_buffer);
+
+    #undef buffer_size // why aren't macros scoped though?
 };
-
-
-/*
-who could have thought turning an 8 byte unsigned number to ascii is that hard just knowing 
-how much to allocate took me a long time using summation formula and other ideas to find max and do the
-
-time taken 9:23 to 11:46 (~2.5h)
-*/

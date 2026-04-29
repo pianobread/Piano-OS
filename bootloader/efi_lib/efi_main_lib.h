@@ -14,14 +14,15 @@ EFI_STATUS EFIAPI save_system_table_p(EFI_SYSTEM_TABLE* system_table_pointer);
 // -------- console ------- (efi_system_table)
 // the p is an abrevaition of "pointer"
 
-EFI_STATUS EFIAPI print(CHAR16* string_p );
 CHAR16     EFIAPI read_key();
+UINT8      EFIAPI input(CHAR16* input_buffer , UINT8 size_of_buffer);
+EFI_STATUS EFIAPI print(CHAR16* string_p );
 EFI_STATUS EFIAPI print_UINTN(UINTN value);
 EFI_STATUS EFIAPI clear_console();
 
 // -------- sleep ---------- (efi_system_table/efi_boot_services)
 EFI_STATUS EFIAPI sleep(UINTN seconds);              // sleeps the specified number of second
-EFI_STATUS EFIAPI sleep_microseconds(UINTN seconds); // sleeps the specified number of microsecond
+EFI_STATUS EFIAPI sleep_microseconds(UINTN microseconds); // sleeps the specified number of microsecond
 
 // ------ graphics --------- (protocols/gop)
 
