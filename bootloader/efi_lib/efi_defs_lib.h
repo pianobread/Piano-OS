@@ -1,4 +1,5 @@
 #pragma once
+#include "efi_status.h" // has all the status codes now
 
 // ============== defines  ====================
 #define EFIAPI   // it is fine to delete it on x86-64 it is even macroed out
@@ -18,7 +19,7 @@ typedef UINT8               BOOLEAN;
 
 
 
-typedef UINTN               EFI_STATUS;             // an 8 bytes value
+//typedef UINTN               EFI_STATUS;             // moved to the efi status header
 typedef UINTN               EFI_PHYSICAL_ADDRESS;   // memory address type that is 8 bytes | note : i hope it isn't supposed to be a pointer
 typedef UINT64              EFI_VIRTUAL_ADDRESS;
 typedef void                *EFI_HANDLE;
