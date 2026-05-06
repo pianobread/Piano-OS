@@ -1,5 +1,5 @@
 #pragma once
-#include "efi_defs_lib.h"
+#include "efi_base.h"
 #include "efi_boot_services/efi_protocol_lib.h"
 #include "efi_boot_services/efi_sleep_lib.h"
 

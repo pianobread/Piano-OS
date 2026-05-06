@@ -19,11 +19,14 @@ make -f make.mk install
 ```
 
 ### runing in qemu
-1- use vscode's run button
 
-2- use these commands
+- use vscode's run button and choose "run efi in qemu"
+
+or
+
+- use these commands
 ```bash
 make -f make.mk disk
 
-./scripts/qemu/start_qemu.sh -p disk/
+./scripts/qemu/start_qemu.sh -p disk
 ```

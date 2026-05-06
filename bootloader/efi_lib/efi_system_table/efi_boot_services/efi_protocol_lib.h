@@ -1,5 +1,5 @@
 #pragma once
-#include "efi_defs_lib.h"
+#include "efi_base.h"
 
 //it was supposed to be each group on their own in each file but since i have only 2 i am keeping them all here
 

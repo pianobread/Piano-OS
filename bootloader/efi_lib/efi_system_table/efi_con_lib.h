@@ -1,5 +1,5 @@
 #pragma once
-#include "efi_defs_lib.h"
+#include "efi_base.h"
 
 // ======== INPUT =========
 typedef struct EFI_SIMPLE_TEXT_INPUT_PROTOCOL EFI_SIMPLE_TEXT_INPUT_PROTOCOL;
@@ -24,9 +24,9 @@ EFI_STATUS
 );
 
 typedef struct EFI_SIMPLE_TEXT_INPUT_PROTOCOL {
-   EFI_INPUT_RESET                       Reset;
-   EFI_INPUT_READ_KEY                    ReadKeyStroke;
-// EFI_EVENT                             WaitForKey;
+   EFI_INPUT_RESET                       fn Reset;
+   EFI_INPUT_READ_KEY                    fn ReadKeyStroke;
+// EFI_EVENT                             fn WaitForKey;
 } EFI_SIMPLE_TEXT_INPUT_PROTOCOL;
 
 
@@ -56,18 +56,18 @@ EFI_STATUS
 
 
 typedef struct EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL {
- EFI_TEXT_RESET                           Reset;
- EFI_TEXT_STRING                          OutputString;
+ EFI_TEXT_RESET                           fn Reset;
+ EFI_TEXT_STRING                          fn OutputString;
  
- void* /*EFI_TEXT_TEST_STRING   */        TestString;
- void* /*EFI_TEXT_QUERY_MODE    */        QueryMode;
- void* /*EFI_TEXT_SET_MODE      */        SetMode;
- void* /*EFI_TEXT_SET_ATTRIBUTE */        SetAttribute;
+ void* /*EFI_TEXT_TEST_STRING   */        fn TestString;
+ void* /*EFI_TEXT_QUERY_MODE    */        fn QueryMode;
+ void* /*EFI_TEXT_SET_MODE      */        fn SetMode;
+ void* /*EFI_TEXT_SET_ATTRIBUTE */        fn SetAttribute;
 
- EFI_TEXT_CLEAR_SCREEN                    ClearScreen;
+ EFI_TEXT_CLEAR_SCREEN                    fn ClearScreen;
  /*
- EFI_TEXT_SET_CURSOR_POSITION             SetCursorPosition;
- EFI_TEXT_ENABLE_CURSOR                   EnableCursor;
- SIMPLE_TEXT_OUTPUT_MODE                  *Mode;
+ EFI_TEXT_SET_CURSOR_POSITION             fn SetCursorPosition;
+ EFI_TEXT_ENABLE_CURSOR                   fn EnableCursor;
+ SIMPLE_TEXT_OUTPUT_MODE                  fn *Mode;
  */
 } EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL;

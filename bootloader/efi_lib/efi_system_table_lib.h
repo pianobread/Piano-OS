@@ -1,12 +1,12 @@
 #pragma once
 
-# include "efi_defs_lib.h"
+# include "efi_base.h"
 # include "efi_system_table/efi_con_lib.h"
 # include "efi_system_table/efi_boot_services_lib.h"
 
 // ======== SYSTEM TABLE =========
 
-typedef void* EFI_RUNTIME_SERVICES; // just for now it is void pointer so rember to come back and update this
+typedef void* EFI_RUNTIME_SERVICES; // just for now it is void pointer so remember to come back and update this
 
 typedef struct {
   UINTN                            hdr[3];          //EFI_TABLE_HEADER

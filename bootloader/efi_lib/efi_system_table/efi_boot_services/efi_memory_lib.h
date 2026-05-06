@@ -1,5 +1,5 @@
 #pragma once
-#include "efi_defs_lib.h"
+#include "efi_base.h"
 
 typedef enum {
    EfiReservedMemoryType,

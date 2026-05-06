@@ -9,17 +9,21 @@ EFI_STATUS EFIAPI uefi_main(EFI_HANDLE handle, EFI_SYSTEM_TABLE* system_table_p)
     locate_gop();
     get_graphics_info();
 
+    UINT32 screen_width  = global_graphics_info.HorizontalResolution;
+    UINT32 screen_height = global_graphics_info.VerticalResolution;
+    UINT32 screen_pitch  = global_graphics_info.PixelsPerScanLine;
+
     UINT32 color = rgb_to_hex(0,0,0);
-    draw_rectangle(0,0,1920,1200,color);
+    draw_rectangle(0,0,screen_width,screen_height,color);
     
-    print(L"\r\nhorizontal resolution : ");
-    print_UINTN(global_graphics_info.HorizontalResolution);
+    print(L"\r\n horizontal resolution : ");
+    print_UINTN(screen_width);
 
-    print(L"\r\nvertical resolution : ");
-    print_UINTN(global_graphics_info.VerticalResolution);
+    print(L"\r\n vertical resolution : ");
+    print_UINTN(screen_height);
 
-    print(L"\r\nvertical resolution : ");
-    print_UINTN(global_graphics_info.PixelsPerScanLine);
+    print(L"\r\n pitch : ");
+    print_UINTN(screen_pitch);
 
     // for(UINTN i = 0; i < 709551616; i++){
     //     clear_console();

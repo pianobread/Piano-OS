@@ -1,8 +1,7 @@
 #pragma once
+#include "efi_base.h"
 #include "efi_system_table_lib.h"
 #include "protocols/gop/efi_gop_lib.h"
-#include "efi_defs_lib.h"
-#include "efi_guids_lib.h"
 
 extern EFI_SYSTEM_TABLE* g_system_table_pointer;
 extern struct global_graphics_info_struct global_graphics_info;

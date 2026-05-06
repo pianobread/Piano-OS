@@ -1,5 +1,5 @@
 # things to do 
-- move efi_lib to a lib folder under the project root           i might have to redo the make files again ;(  
+- move efi_lib to a lib folder under the project root           i might have to redo the make files again ;(
 
 - actauly use the pixel format data to choose from rgb and bgr
 
@@ -11,7 +11,7 @@
 
 - try implementing SHA-256 without spoilers only the specs
 
-- condsider having a preprocsor .py utility
+- condsider having a preprocesor .py utility
 
 - learn nix at some point later
 

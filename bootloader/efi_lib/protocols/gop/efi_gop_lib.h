@@ -1,10 +1,6 @@
 #pragma once
-#include "efi_defs_lib.h"
-
-// =========== GUIDs ===========
-#define EFI_GRAPHICS_OUTPUT_PROTOCOL_GUID \
- {0x9042a9de,0x23dc,0x4a38,\
-  {0x96,0xfb,0x7a,0xde,0xd0,0x80,0x51,0x6a}}
+#include "efi_base.h"
+#include "efi_gop_guid.h"
 
 // =========== STRUCTs ===========
 typedef struct EFI_GRAPHICS_OUTPUT_PROTOCOL EFI_GRAPHICS_OUTPUT_PROTOCOL;
@@ -58,11 +54,15 @@ typedef struct {
 typedef void* EFI_GRAPHICS_OUTPUT_PROTOCOL_BLT; //shortcut just don't derefrence it since it is just a void*
 
 typedef struct EFI_GRAPHICS_OUTPUT_PROTOCOL {
-  EFI_GRAPHICS_OUTPUT_PROTOCOL_QUERY_MODE     QueryMode;
-  EFI_GRAPHICS_OUTPUT_PROTOCOL_SET_MODE       SetMode;
-  EFI_GRAPHICS_OUTPUT_PROTOCOL_BLT            Blt; //defined right above as void pointer(void*)
-  EFI_GRAPHICS_OUTPUT_PROTOCOL_MODE           *Mode;
+  EFI_GRAPHICS_OUTPUT_PROTOCOL_QUERY_MODE     fn QueryMode;
+  EFI_GRAPHICS_OUTPUT_PROTOCOL_SET_MODE       fn SetMode;
+  EFI_GRAPHICS_OUTPUT_PROTOCOL_BLT            fn Blt;           //defined right above as void pointer(void*)
+  EFI_GRAPHICS_OUTPUT_PROTOCOL_MODE             *Mode;
 } EFI_GRAPHICS_OUTPUT_PROTOCOL;
+
+
+
+
 
 // ====== self defined ====
 
