@@ -4,6 +4,8 @@
 
 #___________ configs _____________
 
+LIBS_DIR    = libs
+
 BUILD_DIR   = build
 
 BIN_DIR     = bin
@@ -32,7 +34,11 @@ install:
 
 
 bootloader:
-> @$(MAKE) -C $(BOOT_DIR) -f $(BOOT_MAKE) all BUILD_DIR=../$(BUILD_DIR) BIN_DIR=../$(BIN_DIR)/$(BOOT_DIR) SIGN_FLAG=$(SIGN_FLAG)
+> @$(MAKE) -C $(BOOT_DIR) -f $(BOOT_MAKE) all \
+> BUILD_DIR=../$(BUILD_DIR)                   \
+> BIN_DIR=../$(BIN_DIR)/$(BOOT_DIR)           \
+> LIBS_DIR=../$(LIBS_DIR)                     \
+> SIGN_FLAG=$(SIGN_FLAG)
 
 clean:
 > @$(MAKE) -C $(BOOT_DIR) -f $(BOOT_MAKE) clean

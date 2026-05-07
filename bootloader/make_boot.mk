@@ -2,7 +2,9 @@
 
 #___________ configs _____________
 
-EFI_LIB_DIR = efi_lib
+LIBS_DIR    ?= ../libs
+
+EFI_LIB_DIR  = $(LIBS_DIR)/efi_lib
 
 BUILD_DIR   ?= ../build/bootloader/
 
@@ -59,6 +61,7 @@ $(BOOT_OUTPUT) : $(OBJECTS) | $(BIN_DIR)
 # objects
 $(BUILD_DIR)/%.o : %.c
 
+> @echo "$(EFI_LIB_DIR)"
 > @mkdir -p $(dir $@)
 > @echo "compiling $<"
 > @$(CC) $(CFLAGS) -c $< -o $@												#  $< = SRC_CFILES	   $@ = build/OBJECTS
