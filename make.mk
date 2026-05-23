@@ -52,8 +52,8 @@ START_NSH = disk/efi/startup.nsh
 disk  : $(DISK_EFI) | $(START_NSH)
 
 $(START_NSH):
-> @mkdir -p disk/efi
-> echo "FS0:\BOOT\BOOTX64.efi" > $(START_NSH)
+> @mkdir -p disk/efi/boot
+> echo "FS0:\EFI\BOOT\BOOTX64.efi" > $(START_NSH)
 
 $(DISK_EFI): bootloader
 > @mkdir -p disk/efi/boot

@@ -1,6 +1,6 @@
 #pragma once
 #include "efi_base.h"
-#include "efi_gop_guid.h"
+#include "efi_guids/efi_gop_guid.h"
 
 // =========== STRUCTs ===========
 typedef struct EFI_GRAPHICS_OUTPUT_PROTOCOL EFI_GRAPHICS_OUTPUT_PROTOCOL;

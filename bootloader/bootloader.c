@@ -1,6 +1,6 @@
 // library quick test
 
-#include "efi_lib/efi_main_lib.h"
+#include "efi_main_lib.h"
 
 EFI_STATUS EFIAPI uefi_main(EFI_HANDLE handle, EFI_SYSTEM_TABLE* system_table_p){
     save_system_table_p(system_table_p);

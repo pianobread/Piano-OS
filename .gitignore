@@ -5,3 +5,5 @@ bootloader/BOOTX64.efi
 build/
 random_tests/
 disk/
+
+*.o

@@ -3,7 +3,7 @@
 ### tools
 
 ```bash
-sudo apt install mingw-w64 sbsigntool qemu-system
+sudo apt install make mingw-w64 sbsigntool qemu-system
 ```
 
 ### building

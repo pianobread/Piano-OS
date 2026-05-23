@@ -9,6 +9,6 @@
 
     #pragma once
 
-#include "efi_macros.h"
-#include "efi_types.h"
-#include "efi_status.h"
+#include "efi_base/efi_macros.h"
+#include "efi_base/efi_types.h"
+#include "efi_base/efi_status.h"
